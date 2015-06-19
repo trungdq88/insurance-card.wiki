@@ -1,5 +1,4 @@
-Controller
-=
+# Controller
 
 Các việc **LÀM** trong Controller:
 
@@ -10,14 +9,12 @@ Các việc **LÀM** trong Controller:
 
 Các việc **KHÔNG LÀM** trong controller:
 
-- Không tạo Entity
+- Không tạo Entity mới (có thể get entity cũ từ business ra)
 - Không xử lý các logic liên quan đến nghiệp vụ (không validate ở controller)
 
-Ví dụ:
--
+## Ví dụ:
 
-ĐÚNG
--
+### ĐÚNG
 
 [ContractController.java#L50-L64](https://github.com/trungdq88/insurance-card/blob/917665d00d3795a66f130e6314f7181b7daf093f/Source%20code/MICWeb/src/main/java/com/fpt/mic/micweb/controller/customer/ContractController.java#L50-L64)
 ```java
@@ -41,8 +38,7 @@ Ví dụ:
 
 Trong đoạn code bên trên làm đúng các bước: nhận dữ liệu, đưa vào business, rồi nhận kết quả là `contract`, sau đó trả về JSP cho người dùng.
 
-ĐÚNG
--
+### ĐÚNG
 
 [ContractController.java#L153-L174](https://github.com/trungdq88/insurance-card/blob/e67c7e8eb6738e4b001896d9c4fba1a44cc9cbca/Source%20code/MICWeb/src/main/java/com/fpt/mic/micweb/controller/staff/ContractController.java#L153-L174)
 
@@ -71,3 +67,58 @@ Trong đoạn code bên trên làm đúng các bước: nhận dữ liệu, đư
 ```
 
 Đoạn này cũng đúng, không tạo entity hay xử lý bất kỳ business nào, chỉ truyền vào object StaffBusiness và nhận kết quả về.
+
+### SAI
+
+```java
+    public ResponseObject getDetail(R r) {
+        StaffBusiness staffBus = new StaffBusiness();
+        String contractCode = r.equest.getParameter("code");
+
+        // Get contract detail
+        ContractEntity contractDetail = staffBus.getContractDetail(contractCode);
+        long diff = contractDetail.getExpiredDate().getTime() - System.currentTimeMillis();
+        long diffDays = 0;
+        if (diff > 0) {
+            diffDays = diff / (24 * 60 * 60 * 1000);
+        }
+        r.equest.setAttribute("REMAIN", diffDays);
+        r.equest.setAttribute("CONTRACT", contractDetail);
+
+        // Get customer detail
+        CustomerEntity customerDetail = staffBus.getCustomerDetail(contractDetail.getCustomerCode());
+        r.equest.setAttribute("CUSTOMER", customerDetail);
+
+        // Get payment detail
+        List<PaymentEntity> listPayment = staffBus.getPaymentByContractCode(contractCode);
+        r.equest.setAttribute("PAYMENT", listPayment);
+
+        // Dispatch to JSP page
+        return new JspPage("staff/contract-detail.jsp");
+    }
+
+    ...
+
+    public ResponseObject postCreate(R r) {
+        ContractEntity contractEntity = new ContractEntity();
+        PaymentEntity paymentEntity = new PaymentEntity();
+
+        ...
+        
+        // Get payment information
+        String paidDate = r.equest.getParameter("txtPaidDate");
+        paymentEntity.setPaidDate(DateUtils.stringToTime(paidDate));
+
+        paymentEntity.setAmount(Float.parseFloat(r.equest.getParameter("txtAmount")));
+        
+        ...
+        
+    }
+
+```
+
+Sai vì:
+
+- Xử lý business ở controller: ` diffDays = diff / (24 * 60 * 60 * 1000);`: nên chuyển vào Business.
+- Tạo Entity mới và xử lý business của payment: `paymentEntity.setPaidDate(DateUtils.stringToTime(paidDate));`
+
