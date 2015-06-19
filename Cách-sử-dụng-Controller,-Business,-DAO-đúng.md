@@ -124,3 +124,15 @@ Sai vì:
 - Xử lý business ở controller: ` diffDays = diff / (24 * 60 * 60 * 1000);`: nên chuyển vào Business.
 - Tạo Entity mới và xử lý business của payment: `paymentEntity.setPaidDate(DateUtils.stringToTime(paidDate));`
 
+
+# Business
+
+Các việc **LÀM** trong business:
+
+1. Nhận dữ liệu từ controller, tạo entity.
+Nếu dữ liệu ít thì có thể nhận thông qua parameter, nếu dữ liệu nhiều thì có thể tạo DTO để chuyển dữ liệu.
+2. Validate dữ liệu
+3. Xử lý business
+4. Gọi đến DAO để thao tác với database.
+5. Trả kết quả về cho Controller.
+Kết quả có thể đơn giản như `boolean` (true/false) hoặc nếu phức tạp thì có thể tạo DTO để chuyển dữ liệu.
