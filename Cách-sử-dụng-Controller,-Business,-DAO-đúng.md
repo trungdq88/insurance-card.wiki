@@ -136,3 +136,4 @@ Nếu dữ liệu ít thì có thể nhận thông qua parameter, nếu dữ li�
 4. Gọi đến DAO để thao tác với database.
 5. Trả kết quả về cho Controller.
 Kết quả có thể đơn giản như `boolean` (true/false) hoặc nếu phức tạp thì có thể tạo DTO để chuyển dữ liệu.
+
