@@ -70,6 +70,8 @@ Trong đoạn code bên trên làm đúng các bước: nhận dữ liệu, đư
 
 ### SAI
 
+[ContractController.java](https://github.com/trungdq88/insurance-card/blob/e67c7e8eb6738e4b001896d9c4fba1a44cc9cbca/Source%20code/MICWeb/src/main/java/com/fpt/mic/micweb/controller/staff/ContractController.java)
+
 ```java
     public ResponseObject getDetail(R r) {
         StaffBusiness staffBus = new StaffBusiness();
