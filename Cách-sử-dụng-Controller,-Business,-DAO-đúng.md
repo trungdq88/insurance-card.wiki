@@ -16,3 +16,58 @@ Các việc **KHÔNG LÀM** trong controller:
 Ví dụ:
 -
 
+ĐÚNG
+-
+
+[ContractController.java#L50-L64](https://github.com/trungdq88/insurance-card/blob/917665d00d3795a66f130e6314f7181b7daf093f/Source%20code/MICWeb/src/main/java/com/fpt/mic/micweb/controller/customer/ContractController.java#L50-L64)
+```java
+    /* Handle canncel contract */
+    public ResponseObject postCancelContract(R r) {
+        CustomerBusniess customerBusiness = new CustomerBusniess();
+        String mesg = "Yêu Cầu Hủy Thất Bại";
+        String contractcode = r.equest.getParameter("contractcode");
+        String reasoncancel = r.equest.getParameter("txtReason");
+        ContractEntity contract = customerBusiness.CancelContract(contractcode, reasoncancel);
+        if (contract != null) {
+            r.equest.setAttribute("contract", contract);
+            return new RedirectTo("contract?action=ContractDetail&code=" + contractcode);
+        } else {
+            r.equest.setAttribute("result", mesg);
+            r.equest.setAttribute("contractCode", contractcode);
+            return new JspPage("customer/message.jsp");
+        }
+    }
+```
+
+Trong đoạn code bên trên làm đúng các bước: nhận dữ liệu, đưa vào business, rồi nhận kết quả là `contract`, sau đó trả về JSP cho người dùng.
+
+ĐÚNG
+-
+
+[ContractController.java#L153-L174](https://github.com/trungdq88/insurance-card/blob/e67c7e8eb6738e4b001896d9c4fba1a44cc9cbca/Source%20code/MICWeb/src/main/java/com/fpt/mic/micweb/controller/staff/ContractController.java#L153-L174)
+
+```java
+    public ResponseObject postCancel(R r) {
+        // Get cancel contract information
+        String contractCode = r.equest.getParameter("txtContractCode");
+        String inputDate = r.equest.getParameter("txtCancelDate");
+        Timestamp cancelDate = DateUtils.stringToTime(inputDate);
+        String cancelReason = r.equest.getParameter("txtCancelReason");
+        String cancelNote = r.equest.getParameter("txtCancelNote");
+
+        // Call to business object
+        StaffBusiness staffBus = new StaffBusiness();
+        boolean result = staffBus.cancelContract(contractCode, cancelDate, cancelReason, cancelNote);
+        String msg = "";
+        if (result) {
+            msg = "Đã hủy hợp đồng thành công";
+        } else {
+            msg = "Hủy hợp đồng thất bại";
+        }
+        r.equest.setAttribute("CODE", contractCode);
+        r.equest.setAttribute("MESSAGE", msg);
+        return new JspPage("staff/message.jsp");
+    }
+```
+
+Đoạn này cũng đúng, không tạo entity hay xử lý bất kỳ business nào, chỉ truyền vào object StaffBusiness và nhận kết quả về.
