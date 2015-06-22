@@ -70,3 +70,6 @@ Gọi hàm `(CreateContractDto) r.ead.entity(CreateContractDto.class, "contract"
         }
     }
 ```
+
+## Trong một số trường hợp đặc biệt
+Không phải lúc nào cũng dùng Form Reader, một số trường hợp vẫn có thể đọc bằng cách dùng `r.equest.getParameter` như bình thường.
