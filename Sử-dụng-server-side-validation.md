@@ -189,3 +189,33 @@ Trong CreateContractDto thêm vào một hàm và đặt annotation `@AssertTrue
         return expiredDate.after(startDate);
     }
 ```
+
+### Một số trường hợp không cần dùng Hibernate Validator
+Ví dụ khi xem chi tiết contract mà `contractCode` cung cấp không tồn tại, dữ liệu gửi lên chỉ có duy nhất `contractCode`, không có DTO. Lúc này chỉ validate bằng tay bình thường. Xem ví dụ:
+
+```java
+public ResponseObject getDetail(R r) {
+    StaffBusiness staffBus = new StaffBusiness();
+    String contractCode = r.equest.getParameter("code");
+
+    // Get contract detail
+    ContractEntity contractDetail = staffBus.getContractDetail(contractCode);
+
+    // If contract is not exists, show 404 page
+    if (contractDetail == null) {
+        return new RedirectTo("/error/404");
+    }
+
+    // Get customer detail
+    CustomerEntity customerDetail = staffBus.getCustomerDetail(contractDetail.getCustomerCode());
+    // Get payment detail
+    List<PaymentEntity> listPayment = staffBus.getPaymentByContractCode(contractCode);
+
+    r.equest.setAttribute("CUSTOMER", customerDetail);
+    r.equest.setAttribute("CONTRACT", contractDetail);
+    r.equest.setAttribute("PAYMENT", listPayment);
+
+    // Dispatch to JSP page
+    return new JspPage("staff/contract-detail.jsp");
+}
+```
