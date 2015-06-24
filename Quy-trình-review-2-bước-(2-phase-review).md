@@ -1,11 +1,11 @@
 # Nguyên nhân
-Hiện tại em thấy quy trình review còn một số chỗ chưa hiệu quả: phải review/fix lặp đi lặp lại quá nhiều lần, mất nhiều thời gian. Khi task lớn thì sự lặp lại này là đáng, nhưng nếu chỉ là một số bug nhỏ thì quy trình sẽ gây mất thời gian.
+Hiện tại em thấy quy trình review còn một số chỗ chưa hiệu quả: **review/fix lặp đi lặp lại quá nhiều lần**, mất nhiều thời gian. Khi task lớn thì sự lặp lại này là đáng, nhưng nếu chỉ là một số bug nhỏ thì quy trình sẽ gây mất thời gian.
 
 Lý do trước giờ em không muốn đụng tay vào các phần của mọi người viết là vì:
 1. Code của ai người đó phải tự nắm chắc, nếu không thì không thể bảo vệ trước hội đồng. Em chỉnh sửa vào rồi mọi người không biết thì sẽ rất có hại.
 2. Em chỉnh sửa vào thì sẽ gây conflict file, mất thời gian ngồi merge, gây rủi ro mất code.
 
-Vì thế có những phần cần chỉnh sửa rất nhỏ em cũng để cho mọi người tự fix, việc này làm mất thời gian vì nhóm mình làm việc không đồng bộ (mỗi người có 1 khung thời gian làm việc khác nhau), mất công chờ nhau commit, review. Cực kỳ mất thời gian mà lại không đáng so với những gì làm được.
+Vì thế trước đây có những phần cần chỉnh sửa rất nhỏ em cũng để cho mọi người tự fix, việc này làm mất thời gian vì **nhóm mình làm việc không đồng bộ** (mỗi người có 1 khung thời gian làm việc khác nhau), mất công chờ nhau commit, review... Cực kỳ mất thời gian mà lại không đáng so với những gì đạt được.
 
 # Chi tiết quy trình
 Do đó, để cho project đi đúng tiến độ bây giờ em sẽ đề xuất quy trình mới "Quy trình reivew 2 bước" dành cho CÁC TASK LỚN như sau:
