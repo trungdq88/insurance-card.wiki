@@ -118,6 +118,7 @@ Ví dụ trang `staff/create-contract.jsp`.
 
 Hiện lỗi validate:
 
+```java
     <c:if test="${not empty validateErrors}">
         <div class="text-danger">
             <ul>
@@ -127,15 +128,15 @@ Hiện lỗi validate:
             </ul>
         </div>
     </c:if>
-
+```
 **Hiện giá trị cũ ở các field:**
 
 Dùng biến `submitted` đã gán ở controller để hiển thị giá trị cũ.
-
+```java
     <input id="customerCode" name="contract:customerCode" class="form-control input-md"
            type="text" required pattern="^KH([0-9A-Z]{4,8})$"
            title="Ví dụ: KH49S4" value="${submitted.customerCode}">
-
+```
 # Một số lưu ý:
 
 ### Xem tất cả các validate annotation được hỗ trợ bởi Hibernate Validator
@@ -153,9 +154,10 @@ Ngoài các annotation được hỗ trợ sẵn, nếu muốn dùng các annota
            value="<fmt:formatDate value="${submitted.startDate}" pattern="yyyy-MM-dd" />"/>
 ```
 
-**Lưu ý:** trong một số trường hợp code javascript có sẵn có thể sẽ **ghi đè** vào giá trị của các field khiến cho các giá trị cũ hiển thị không đúng, cần chỉnh lại javascript. Xem ví dụ bên dưới ở trang `create-contract.jsp`:
+## Xử lý lỗi giá trị cũ bị ghi đè bởi JavaScript
+Trong một số trường hợp code javascript có sẵn có thể sẽ **ghi đè** vào giá trị của các field khiến cho các giá trị cũ hiển thị không đúng, cần chỉnh lại javascript. Xem ví dụ bên dưới ở trang `create-contract.jsp`:
 
-
+```js
     <script>
         $(document).ready(function () {
             // Nếu #startDate đã có giá trị (do JSP gán sẵn) thì không cần phải gán getCurrentDate() nữa
@@ -171,7 +173,7 @@ Ngoài các annotation được hỗ trợ sẵn, nếu muốn dùng các annota
                 $('#paidDate').val(getCurrentDate());
             }
     ...
-
+```
 ### Thêm các điều kiện validate phức tạp
 Trong CreateContractDto thêm vào một hàm và đặt annotation `@AssertTrue` vào, xem hai ví dụ bên dưới.
 
