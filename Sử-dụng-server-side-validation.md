@@ -72,7 +72,7 @@ public class CreateContractDto {
 ```
 
 ## Bước 2: Gọi hàm validate ở controller, trả về lỗi nếu validate thất bại
-Ví dụ file `staff/ContractController.java`
+Ví dụ file `staff/ContractController.java`, đọc comment bên dưới để hiểu rõ.
 
 ```java
     public ResponseObject postCreate(R r) {
@@ -86,7 +86,7 @@ Ví dụ file `staff/ContractController.java`
         if (errors.size() > 0) {
             // Gửi lỗi về trang JSP
             r.equest.setAttribute("validateErrors", errors);
-            // Gửi dữ liệu mà người dùng đã nhập về trang JSP
+            // Gửi dữ liệu mà người dùng đã nhập về trang JSP, gán vào biết submitted
             r.equest.setAttribute("submitted", dto);
             // trả về trang getCreate (là hàm để hiện ra trang JSP create contract)
             return getCreate(r);
@@ -112,6 +112,30 @@ Ví dụ file `staff/ContractController.java`
     }
 ```
 
+## Bước 3: Ở trang JSP hiện lỗi validate nếu có. Hiện dữ liệu cũ mà người dùng đã nhập.
+
+Ví dụ trang `staff/create-contract.jsp`.
+
+Hiện lỗi validate:
+
+    <c:if test="${not empty validateErrors}">
+        <div class="text-danger">
+            <ul>
+                <c:forEach var="error" items="${validateErrors}">
+                    <li>${error}</li>
+                </c:forEach>
+            </ul>
+        </div>
+    </c:if>
+
+**Hiện giá trị cũ ở các field:**
+
+Dùng biến `submitted` đã gán ở controller để hiển thị giá trị cũ.
+
+    <input id="customerCode" name="contract:customerCode" class="form-control input-md"
+           type="text" required pattern="^KH([0-9A-Z]{4,8})$"
+           title="Ví dụ: KH49S4" value="${submitted.customerCode}">
+
 # Một số lưu ý:
 
 ### Xem tất cả các validate annotation được hỗ trợ bởi Hibernate Validator
@@ -128,6 +152,25 @@ Ngoài các annotation được hỗ trợ sẵn, nếu muốn dùng các annota
            type="date" required
            value="<fmt:formatDate value="${submitted.startDate}" pattern="yyyy-MM-dd" />"/>
 ```
+
+**Lưu ý:** trong một số trường hợp code javascript có sẵn có thể sẽ **ghi đè** vào giá trị của các field khiến cho các giá trị cũ hiển thị không đúng, cần chỉnh lại javascript. Xem ví dụ bên dưới ở trang `create-contract.jsp`:
+
+
+    <script>
+        $(document).ready(function () {
+            // Nếu #startDate đã có giá trị (do JSP gán sẵn) thì không cần phải gán getCurrentDate() nữa
+            if ($('#startDate').val() == "") {
+                $('#startDate').val(getCurrentDate());
+            }
+            // Tương tự #expiredDate
+            if ($('#expiredDate').val() == "") {
+                $('#expiredDate').val(getCurrentDateInNextYear());
+            } 
+            // Tương tự #paidDate
+            if ($('#paidDate').val() == "") {
+                $('#paidDate').val(getCurrentDate());
+            }
+    ...
 
 ### Thêm các điều kiện validate phức tạp
 Trong CreateContractDto thêm vào một hàm và đặt annotation `@AssertTrue` vào, xem hai ví dụ bên dưới.
