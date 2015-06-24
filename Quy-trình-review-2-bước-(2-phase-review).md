@@ -17,7 +17,7 @@ Như vậy, những task làm theo quy trình review 2 bước sẽ có 2 deadli
 - **Deadline 2**: Fix bugs và commit, close. (phải commit và close issue trước deadline)
 
 Trong quy trình này có những điểm quan trọng như sau:
-- **PHẢI CODE VÀ TỰ TEST CẨN THẬN**: Mọi người được code 1 lần, review 1 lần và fix 1 lần. Chỉ vậy thôi, nếu sau 1 lần code và 1 lần fix mà task vẫn chưa làm xong thì em sẽ làm luôn phần đó, đồng thời lưu lại đánh giá về mức độ hiệu quả của mọi người khi làm task (làm được bao nhiêu % task, nhiều lỗi không?). Dựa vào mức độ hiệu quả này em sẽ chia task hợp lý hơn sau này.
+- **PHẢI CODE VÀ TỰ TEST CẨN THẬN**: Mọi người được **code 1 lần**, **review 1 lần** và **fix 1 lần**. Chỉ vậy thôi, nếu sau 1 lần code và 1 lần fix mà task vẫn chưa làm xong thì em sẽ tự làm luôn phần đó, đồng thời đưa ra đánh giá về **mức độ hiệu quả** của mọi người khi làm task (làm được bao nhiêu % task, nhiều lỗi không?). Dựa vào mức độ hiệu quả này em sẽ chia task hợp lý hơn sau này.
 - **COMMIT, RE-ASSIGN, CLOSE ĐÚNG DEADLINE**: để quy trình diễn ra đúng và hiệu quả thì phải làm những cái này đúng hẹn, để tránh việc chờ đợi nhau. Nhận được task thì làm, làm xong thì **commit và re-assign** cho người review, review xong thì **re-assign lại** cho người làm, sau khi đọc được comment về các bug thì fix, fix xong thì **commit và close**.
 
 Quy trình review 2 bước này chỉ dành cho những task lớn, còn những task bình thường hoặc bug/fix này nọ thì mình vẫn duy trì theo cách cũ.
