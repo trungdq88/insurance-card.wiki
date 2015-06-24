@@ -1,11 +1,116 @@
-## Yêu cầu của server side validation bao gồm:
+# Yêu cầu của server side validation bao gồm:
 
 1. Các quy tắc validate phải giống với client side validation
 2. Submit form lỗi thì hiển thị thông báo lỗi ở trên cùng trang JSP cũ
 3. Các field đã nhập phải giữ nguyên giá trị như trước khi nhập
 
-
 Xem ví dụ ở Customer/Create contract.
+
+# Cách implement server side validation
+
+## Bước 1: Đặt validation annotation
+Ở các DTO, đặt validation annotation và các hàm validate bổ sung nếu cần thiết:
+
+Ví dụ file `CreateContractDto.java`
+```java
+public class CreateContractDto {
+        @NotEmpty(message = "Mã khách khàng không được để trống")
+        // Mã khách hàng không tồn tại: @see {@link isNotExisted}
+        private String customerCode;
+        @NotNull(message = "Loại hợp đồng không được để trống")
+        private Integer contractTypeId;
+        @NotNull(message = "Thời điểm có hiệu lực không được để trống")
+        private Timestamp startDate;
+        @NotNull(message = "Thời điểm hết hiệu lực không được để trống")
+        private Timestamp expiredDate;
+        @NotNull(message = "Phí bảo hiểm không được để trống")
+        private Float contractFee;
+        @NotEmpty(message = "Biển số xe không được để trống")
+        @Size(min = 4, max = 15, message = "Biển số xe phải có từ {min} đến {max} ký tự")
+        private String plate;
+        @NotEmpty(message = "Nhãn hiệu xe không được để trống")
+        @Size(min = 2, max = 20, message = "Nhãn hiệu xe phải có từ {min} đến {max} ký tự")
+        private String brand;
+        private String modelCode;
+        private String vehicleType;
+        private String color;
+        @NotEmpty(message = "Số máy không được để trống")
+        @Size(min = 2, max = 20, message = "Số máy phải có từ {min} đến {max} ký tự")
+        private String engine;
+        @NotEmpty(message = "Số khung không được để trống")
+        @Size(min = 2, max = 20, message = "Số khung phải có từ {min} đến {max} ký tự")
+        private String chassis;
+        @NotEmpty(message = "Dung tích không được để trống")
+        @Size(min = 2, max = 20, message = "Dung tích phải có từ {min} đến {max} ký tự")
+        private String capacity;
+        @Range(min = 1900, max = 2200, message = "Năm sản xuất phải có giá trị từ {min} đến {max}")
+        private Integer yearOfManufacture;
+        private Integer weight;
+        private Integer seatCapacity;
+        @NotNull(message = "Ngày nộp phí không được để trống")
+        private Timestamp paidDate;
+        @NotNull(message = "Phí bảo hiểm không được để trống")
+        private Float amount;
+
+        @AssertTrue(message = "Mã khách hàng không tồn tại")
+        private boolean isNotExisted() {
+            CustomerDao customerDao = new CustomerDao();
+            return customerCode != null && customerDao.read(customerCode) != null;
+        }
+
+        @AssertTrue(message = "Thời điểm có hiệu lực phải sau thời điểm hết hiệu lực")
+        private boolean isValidDate() {
+            return expiredDate.after(startDate);
+        }
+
+
+        public CreateContractDto() {
+        }
+
+        // Getters và setters
+    }
+```
+
+## Bước 2: Gọi hàm validate ở controller, trả về lỗi nếu validate thất bại
+Ví dụ file `staff/ContractController.java`
+
+```java
+    public ResponseObject postCreate(R r) {
+        // Get contract information
+        CreateContractDto dto = (CreateContractDto) r.ead.entity(CreateContractDto.class, "contract");
+    
+        // Gọi hàm validate ở đây
+        List errors = r.ead.validate(dto);
+
+        // Nếu có lỗi khi validate
+        if (errors.size() > 0) {
+            // Gửi lỗi về trang JSP
+            r.equest.setAttribute("validateErrors", errors);
+            // Gửi dữ liệu mà người dùng đã nhập về trang JSP
+            r.equest.setAttribute("submitted", dto);
+            // trả về trang getCreate (là hàm để hiện ra trang JSP create contract)
+            return getCreate(r);
+        }
+
+        // Nếu code chạy được tới đây có nghĩa là không có lỗi validation
+        // Làm tiếp các code bussiness ở dưới
+
+        // Call to business object
+        StaffBusiness staffBus = new StaffBusiness();
+        ContractEntity result = staffBus.createContract(dto);
+
+        if (result != null) {
+            // Return Success JSP Page
+            ContractEntity createdContract = staffBus.getContractDetail(result.getContractCode());
+            r.equest.setAttribute("CREATED", createdContract);
+            return new JspPage("staff/create-contract-success.jsp");
+        } else {
+            msg = "Tạo hợp đồng thất bại, vui lòng thử lại hoặc liên hệ IT";
+            r.equest.setAttribute("MESSAGE", msg);
+            return new JspPage("staff/message.jsp");
+        }
+    }
+```
 
 # Một số lưu ý:
 
@@ -39,4 +144,3 @@ Trong CreateContractDto thêm vào một hàm và đặt annotation `@AssertTrue
         return expiredDate.after(startDate);
     }
 ```
-
