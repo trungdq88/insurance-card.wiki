@@ -13,8 +13,8 @@ Do đó, để cho project đi đúng tiến độ bây giờ em sẽ đề xu�
 ![](https://dl.dropboxusercontent.com/u/134202655/Quy%20trinh%20review%202%20buoc.jpg)
 
 Như vậy, những task làm theo quy trình review 2 bước sẽ có 2 deadline:
-- Deadline 1: Commit và re-assign cho người review. (phải commit và re-assign trước deadline). Sau đó người review sẽ review và comment bugs.
-- Deadline 2: Fix bugs và commit, close. (phải commit và close issue trước deadline)
+- **Deadline 1**: Commit và re-assign cho người review. (phải commit và re-assign trước deadline). Sau đó người review sẽ review và comment bugs.
+- **Deadline 2**: Fix bugs và commit, close. (phải commit và close issue trước deadline)
 
 Trong quy trình này có những điểm quan trọng như sau:
 - **PHẢI CODE VÀ TỰ TEST CẨN THẬN**: Mọi người được code 1 lần, review 1 lần và fix 1 lần. Chỉ vậy thôi, nếu sau 1 lần code và 1 lần fix mà task vẫn chưa làm xong thì em sẽ làm luôn phần đó, đồng thời lưu lại đánh giá về mức độ hiệu quả của mọi người khi làm task (làm được bao nhiêu % task, nhiều lỗi không?). Dựa vào mức độ hiệu quả này em sẽ chia task hợp lý hơn sau này.
