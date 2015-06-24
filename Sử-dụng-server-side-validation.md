@@ -137,7 +137,7 @@ Dùng biến `submitted` đã gán ở controller để hiển thị giá trị 
        type="text" required pattern="^KH([0-9A-Z]{4,8})$"
        title="Ví dụ: KH49S4" value="${submitted.customerCode}">
 ```
-# Một số lưu ý:
+## Một số lưu ý:
 
 ### Xem tất cả các validate annotation được hỗ trợ bởi Hibernate Validator
 - Trang chủ của thư viện Hibernate Validator: http://hibernate.org/validator/
@@ -154,7 +154,7 @@ Ngoài các annotation được hỗ trợ sẵn, nếu muốn dùng các annota
        value="<fmt:formatDate value="${submitted.startDate}" pattern="yyyy-MM-dd" />"/>
 ```
 
-## Xử lý lỗi giá trị cũ bị ghi đè bởi JavaScript
+### Xử lý lỗi giá trị cũ bị ghi đè bởi JavaScript
 Trong một số trường hợp code javascript có sẵn có thể sẽ **ghi đè** vào giá trị của các field khiến cho các giá trị cũ hiển thị không đúng, cần chỉnh lại javascript. Xem ví dụ bên dưới ở trang `create-contract.jsp`:
 
 ```js
