@@ -116,26 +116,26 @@ Ví dụ file `staff/ContractController.java`, đọc comment bên dưới để
 
 Ví dụ trang `staff/create-contract.jsp`.
 
-Hiện lỗi validate:
+Hiện lỗi validate, `validateErrors` là kiểu `List<String>`:
 
-```java
-    <c:if test="${not empty validateErrors}">
-        <div class="text-danger">
-            <ul>
-                <c:forEach var="error" items="${validateErrors}">
-                    <li>${error}</li>
-                </c:forEach>
-            </ul>
-        </div>
-    </c:if>
+```jsp
+<c:if test="${not empty validateErrors}">
+    <div class="text-danger">
+        <ul>
+            <c:forEach var="error" items="${validateErrors}">
+                <li>${error}</li>
+            </c:forEach>
+        </ul>
+    </div>
+</c:if>
 ```
 **Hiện giá trị cũ ở các field:**
 
-Dùng biến `submitted` đã gán ở controller để hiển thị giá trị cũ.
-```java
-    <input id="customerCode" name="contract:customerCode" class="form-control input-md"
-           type="text" required pattern="^KH([0-9A-Z]{4,8})$"
-           title="Ví dụ: KH49S4" value="${submitted.customerCode}">
+Dùng biến `submitted` đã gán ở controller để hiển thị giá trị cũ: `value="${submitted.customerCode}"`
+```jsp
+<input id="customerCode" name="contract:customerCode" class="form-control input-md"
+       type="text" required pattern="^KH([0-9A-Z]{4,8})$"
+       title="Ví dụ: KH49S4" value="${submitted.customerCode}">
 ```
 # Một số lưu ý:
 
@@ -146,33 +146,33 @@ Dùng biến `submitted` đã gán ở controller để hiển thị giá trị 
 Ngoài các annotation được hỗ trợ sẵn, nếu muốn dùng các annotation nâng cao hơn thì phải viết thêm hàm validate, xem phần dưới (không dùng Custom Annotation vì rất phức tạp).
 
 ### Hiển thị giá trị cũ của kiểu `Timestamp`
-Để hiển thị giá trị cũ của kiểu `Timestamp` (tương đương với `input type="date"` bên JSP) thì cần phải format ở trang JSP:
+Để hiển thị giá trị cũ của kiểu `Timestamp` (tương đương với `input type="date"` bên JSP) thì cần phải format ở trang JSP: `value="<fmt:formatDate value="${submitted.startDate}" pattern="yyyy-MM-dd" />"`
 
 ```jsp
-    <input id="startDate" name="contract:startDate" class="form-control input-md"
-           type="date" required
-           value="<fmt:formatDate value="${submitted.startDate}" pattern="yyyy-MM-dd" />"/>
+<input id="startDate" name="contract:startDate" class="form-control input-md"
+       type="date" required
+       value="<fmt:formatDate value="${submitted.startDate}" pattern="yyyy-MM-dd" />"/>
 ```
 
 ## Xử lý lỗi giá trị cũ bị ghi đè bởi JavaScript
 Trong một số trường hợp code javascript có sẵn có thể sẽ **ghi đè** vào giá trị của các field khiến cho các giá trị cũ hiển thị không đúng, cần chỉnh lại javascript. Xem ví dụ bên dưới ở trang `create-contract.jsp`:
 
 ```js
-    <script>
-        $(document).ready(function () {
-            // Nếu #startDate đã có giá trị (do JSP gán sẵn) thì không cần phải gán getCurrentDate() nữa
-            if ($('#startDate').val() == "") {
-                $('#startDate').val(getCurrentDate());
-            }
-            // Tương tự #expiredDate
-            if ($('#expiredDate').val() == "") {
-                $('#expiredDate').val(getCurrentDateInNextYear());
-            } 
-            // Tương tự #paidDate
-            if ($('#paidDate').val() == "") {
-                $('#paidDate').val(getCurrentDate());
-            }
-    ...
+<script>
+    $(document).ready(function () {
+        // Nếu #startDate đã có giá trị (do JSP gán sẵn) thì không cần phải gán getCurrentDate() nữa
+        if ($('#startDate').val() == "") {
+            $('#startDate').val(getCurrentDate());
+        }
+        // Tương tự #expiredDate
+        if ($('#expiredDate').val() == "") {
+            $('#expiredDate').val(getCurrentDateInNextYear());
+        } 
+        // Tương tự #paidDate
+        if ($('#paidDate').val() == "") {
+            $('#paidDate').val(getCurrentDate());
+        }
+...
 ```
 ### Thêm các điều kiện validate phức tạp
 Trong CreateContractDto thêm vào một hàm và đặt annotation `@AssertTrue` vào, xem hai ví dụ bên dưới.
