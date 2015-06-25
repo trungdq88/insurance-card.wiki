@@ -219,3 +219,18 @@ public ResponseObject getDetail(R r) {
     return new JspPage("staff/contract-detail.jsp");
 }
 ```
+
+### Check null ở các hàm dùng `@AssertTrue`
+Trong các hàm có annotation `@AssertTrue` thì cần kiểm tra các giá trị có bị null hay không, nếu không thì sẽ bị quăng exception. Lý do sâu xa là khi Hibernate chạy hàm này thì các giá trị chưa được validate, nên nó có thể bị null.
+
+Ví dụ:
+```java
+@AssertTrue(message = "Thời điểm có hiệu lực phải sau thời điểm hết hiệu lực")
+private boolean isValidDate() {
+    if (startDate != null && expiredDate != null) {
+        return expiredDate.after(startDate);
+    } else {
+        return false;
+    }
+}
+```
