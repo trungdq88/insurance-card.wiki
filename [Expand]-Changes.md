@@ -1,0 +1,5 @@
+- Không ảnh hưởng Use Case Diagram, nhưng cần review lại để chắc chắn.
+- Thay đổi gần hết các diagram trong document gồm: Conceptual Diagram, ERD, Class Diagram, Physical Diagram, kèm theo là các entity dictionary, class dictionary, table dictionary.
+- Thay đổi database, mapping Hibernate entities.
+- Xử lý lại toàn bộ business phần Card/Request New Card.
+- Sửa đổi một phần nhỏ trong mobile applications và API
