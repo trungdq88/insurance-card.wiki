@@ -1,0 +1,1 @@
+# Tại sao ContractType không cho phép chỉnh sửa (edit)?
