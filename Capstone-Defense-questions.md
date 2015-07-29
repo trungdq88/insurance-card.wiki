@@ -1,5 +1,9 @@
-### Tại sao ContractType không cho phép chỉnh sửa (edit)?
+1. Tại sao ContractType không cho phép chỉnh sửa (edit)?
 
-### Tại sao lại chia customer và staff ra làm 2 bảng mà không gộp thành 1 bảng user?
+1. Tại sao lại chia customer và staff ra làm 2 bảng mà không gộp thành 1 bảng user?
 
-### Trong ERD: Từ CardInstance có thể suy ra Contract và tiếp tục suy ra Customer của Card Instance đó, vậy tại sao lại phải cần quan hệ giữa Customer và CardInstance?
+1. Trong ERD: Từ CardInstance có thể suy ra Contract và tiếp tục suy ra Customer của Card Instance đó, vậy tại sao lại phải cần quan hệ giữa Customer và CardInstance?
+
+1. Trong bảng mic_contract, field need_renew_payment dùng để làm gì?
+
+1. Trong bảng mic_contract, field active_card_instance_id để làm gì?
