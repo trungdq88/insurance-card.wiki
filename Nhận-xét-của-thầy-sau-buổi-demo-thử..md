@@ -1,4 +1,4 @@
-(Hình ở đây)
+![](https://dl.dropboxusercontent.com/u/134202655/IMG_0257.JPG)
 
 - Dùng hoàn toàn Tiếng Việt, không xen lẫn. Dùng từ "Tôi", "Chúng tôi", "Quý vị", "Hội đồng", không dùng "Mọi người".
 - Hệ thống cho quản lý việc trao đổi về việc xử lý bảo hiểm và đền bồi nhiều lần như thế nào?
