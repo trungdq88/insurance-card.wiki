@@ -1,4 +1,4 @@
-1. Tại sao ContractType không cho phép chỉnh sửa (edit)?
+1. ~~Tại sao ContractType không cho phép chỉnh sửa (edit)?~~
 
 1. Tại sao lại chia customer và staff ra làm 2 bảng mà không gộp thành 1 bảng user?
 
