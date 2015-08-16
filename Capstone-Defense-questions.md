@@ -7,3 +7,5 @@
 1. Trong bảng mic_contract, field need_renew_payment dùng để làm gì?
 
 1. Trong bảng mic_contract, field active_card_instance_id để làm gì?
+
+1. Tại sao ERD có entity User mà database lại không có bảng User?
