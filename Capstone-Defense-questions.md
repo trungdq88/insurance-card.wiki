@@ -9,3 +9,5 @@
 1. Trong bảng mic_contract, field active_card_instance_id để làm gì?
 
 1. Tại sao ERD có entity User mà database lại không có bảng User?
+
+1. Có thể tồn tại một thực thể Card mà không gắn với bất kỳ KH nào hay không?
