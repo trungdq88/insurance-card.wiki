@@ -11,3 +11,9 @@
 1. Tại sao ERD có entity User mà database lại không có bảng User?
 
 1. Có thể tồn tại một thực thể Card mà không gắn với bất kỳ KH nào hay không?
+
+1. Hợp đồng có 6 trạng thái, tại sao không tạo thực thể Status mà lại ghi trực tiếp thuộc tính Status vào Contract?
+
+1. Khi gia hạn, đồng thời yêu cầu thẻ mới và thanh toán. Hệ thống có ghi nhận điều đó vào thanh toán hay không?
+
+1. Khi 1 hợp đồng được gia hạn, yêu cầu thẻ mới + phí vận chuyển. Vậy ghi nhận trạng thái bên trong hệ thống là payment đã được trả mấy lần? Làm sao phân biệt được hợp đồng bao nhiêu tiền, phí thẻ mới, phí vận chuyển là bao nhiêu?
