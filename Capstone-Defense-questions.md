@@ -22,6 +22,6 @@
 
 1. Có thể tồn tại một thực thể Card mà không gắn với bất kỳ KH nào hay không?
 
-1. Hợp đồng có 6 trạng thái, tại sao không tạo thực thể Status mà lại ghi trực tiếp thuộc tính Status vào Contract?
+1. Hợp đồng có 6 trạng thái, tại sao không tạo thực thể Status mà lại ghi trực tiếp thuộc tính Status vào Contract? **Answer:** Thưa hội đồng, ở đây nếu tạo thực thể Status thì sẽ đạt được một số lợi ích như việc quản lý trạng thái sẽ linh động hơn, ví dụ sau này khi thêm một trạng thái hợp đồng mới. Tuy nhiên theo như scope hiện tại của đồ án, chúng tôi nhận thấy việc để status là một thuộc tính của Hợp đồng là đã đủ để có thể biểu diễn các trạng thái, và việc tạo thực thể Status là không cần thiết trong thời điểm hiện tại. Đó là lý do chúng tôi không tạo thực thể Status mà lại sử dụng thuộc tính Status trong thực thể contract.
 
-1. Khi 1 hợp đồng được gia hạn, yêu cầu thẻ mới + phí vận chuyển. Vậy ghi nhận trạng thái bên trong hệ thống là payment đã được trả mấy lần? Làm sao phân biệt được hợp đồng bao nhiêu tiền, phí thẻ mới, phí vận chuyển là bao nhiêu?
+1. Khi 1 hợp đồng được gia hạn, yêu cầu thẻ mới + phí vận chuyển. Vậy ghi nhận trạng thái bên trong hệ thống là payment đã được trả mấy lần? Làm sao phân biệt được hợp đồng bao nhiêu tiền, phí thẻ mới, phí vận chuyển là bao nhiêu? **Answer:** (Sẽ ghi nhận là 3 record trong bảng Payment: 1 payment gia hạn, 1 payment phí cấp thẻ, 1 payment phí vận chuyển).
