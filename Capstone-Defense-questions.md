@@ -16,11 +16,13 @@
 
 1. Trong bảng mic_contract, field need_renew_payment dùng để làm gì?
 
-1. Trong bảng mic_contract, field active_card_instance_id để làm gì?
+1. Trong bảng mic_contract, field active_card_instance_id để làm gì? **Answer**: Dùng để truy xuất nhanh thông tin thẻ đang được cấp phát cho hợp đồng, chấp nhận trùng lặp dữ liệu nhưng hiệu suất truy xuất sẽ nhanh hơn.
 
-1. Tại sao ERD có entity User mà database lại không có bảng User?
+1. Tại sao ERD có entity User mà database lại không có bảng User? **Answer**: Thực thể User là abstract và được thừa kế lại bởi Staff và Customer. Có nhiều cách để chuyển đổi abstract entity từ ERD sang database, tức là chúng tôi có thể tạo ra bảng User để lưu thông tin ở database. Tuy nhiên trong hệ thống này, các tác vụ giữa customer và staff là hoàn toàn tách biệt và khác nhau rất nhiều, nên chúng tôi nhận thấy bảng User là không cần thiết, việc bỏ bớt bảng User là hợp lý để có thể tăng tốc độ xử lý cho hệ thống. + 2 câu hỏi bonus có thể bị hỏi kèm theo sau khi hỏi câu trên:
+“Tăng tốc độ xử lý cho hệ thống như thế nào" => khi query thì không cần phải join bảng User, bỏ bớt được 1 bước.
+“Em nói là có nhiều cách chuyển abstract entity xuống database, vậy đó là những cách nào?” => Thưa hội đồng, kiến thức này em được học trong môn Advanced Database, em chỉ nhớ là có một số cách, nhưng hiện tại em không thể nhớ và liệt kê cho hội đồng biết được. (Ai muốn trả lời câu này luôn thì có thể tự ôn lại môn database, phần ERD => Logical, mandatory/ joint, disjoint relationship)
 
-1. Có thể tồn tại một thực thể Card mà không gắn với bất kỳ KH nào hay không?
+1. Có thể tồn tại một thực thể Card mà không gắn với bất kỳ KH nào hay không? **Answer**: Thực thể Card không được gắn trực tiếp cho KH mà thông qua thực thể CardInstance thể hiện lần cấp phát của Card đó. Khi 1 thẻ mới được cấp phát cho hợp đồng , rồi lại được thông báo mất hoặc được thay thế bởi 1 thẻ khác thì CardInstance hiện tại của thẻ đó sẽ bị deactivated. Như vậy có thể tồn tại TH 1 thẻ trong hệ thống ko thuộc quyền sở hữu của bất kỳ KH nào nếu thẻ đó ko có bất kỳ CardInstance nào đang activated
 
 1. Hợp đồng có 6 trạng thái, tại sao không tạo thực thể Status mà lại ghi trực tiếp thuộc tính Status vào Contract? **Answer:** Thưa hội đồng, ở đây nếu tạo thực thể Status thì sẽ đạt được một số lợi ích như việc quản lý trạng thái sẽ linh động hơn, ví dụ sau này khi thêm một trạng thái hợp đồng mới. Tuy nhiên theo như scope hiện tại của đồ án, chúng tôi nhận thấy việc để status là một thuộc tính của Hợp đồng là đã đủ để có thể biểu diễn các trạng thái, và việc tạo thực thể Status là không cần thiết trong thời điểm hiện tại. Đó là lý do chúng tôi không tạo thực thể Status mà lại sử dụng thuộc tính Status trong thực thể contract.
 
