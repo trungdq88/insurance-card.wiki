@@ -1,4 +1,5 @@
 1.	Question: Làm thế nào nếu nhiều người cùng thao tác 1 hợp đồng 1 lúc, chuyện gì sẽ xảy ra với hợp đồng.
+ 
  **Answer**: Xử lý concurrency (kỹ thuật Timestamp Concurrency Control), thêm thuộc tính kiểu DateTime vào các bảng cần.
 
 1. Question: Tính performance giữa 2 giải pháp thêm bảng hay thêm thuộc tính vào payment.
