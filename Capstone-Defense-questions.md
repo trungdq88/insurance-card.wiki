@@ -15,6 +15,7 @@
 1. Trong ERD: Từ CardInstance có thể suy ra Contract và tiếp tục suy ra Customer của Card Instance đó, vậy tại sao lại phải cần quan hệ giữa Customer và CardInstance?
 
 1. Trong bảng mic_contract, field need_renew_payment dùng để làm gì?
+**Answer**: (để đánh dấu trạng thái khách hàng gia hạn hợp đồng và thanh toán trực tiếp, lúc này giao diện của NV sẽ hiển thị nút "Hoàn tất thanh toán")
 
 1. Trong bảng mic_contract, field active_card_instance_id để làm gì? **Answer**: Dùng để truy xuất nhanh thông tin thẻ đang được cấp phát cho hợp đồng, chấp nhận trùng lặp dữ liệu nhưng hiệu suất truy xuất sẽ nhanh hơn.
 
