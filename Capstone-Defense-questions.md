@@ -51,3 +51,5 @@
 1. Sequence diagram: 2 tác vụ xảy ra đồng thời thì ký hiệu như thế nào?
 
 1. Theo thứ tự thì phải có Conceptual trước, sau đó đến ERD, sau đó đến Class Diagram, tại sao trong document lại đưa class diagram lên trước ERD?
+
+1. Em có thể mô tả cách hoạt động của kỹ thuật Timestamp Concurrency Control được không?
