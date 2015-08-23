@@ -43,3 +43,5 @@
  **Answer:** (Sẽ ghi nhận là 3 record trong bảng Payment: 1 payment gia hạn, 1 payment phí cấp thẻ, 1 payment phí vận chuyển).
 
 1. Trong Conceptual Diagram và ERD có thực thể Notification liên kết với User để thể hiện 1 User có nhiều notification, vậy trong Class Diagram và Physical Diagram lại không thấy có User tồn tại, vậy quan hệ này thể hiện ở đâu trong Class Diagram và Physical Diagram?
+
+1. Trong ERD, giữa Customer, Contract và Card là quan hệ ba ngôi, vậy cách biểu diễn quan hệ ba ngôi ở đây là như thế nào?
