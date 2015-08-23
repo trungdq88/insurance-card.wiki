@@ -45,3 +45,5 @@
 1. Trong Conceptual Diagram và ERD có thực thể Notification liên kết với User để thể hiện 1 User có nhiều notification, vậy trong Class Diagram và Physical Diagram lại không thấy có User tồn tại, vậy quan hệ này thể hiện ở đâu trong Class Diagram và Physical Diagram?
 
 1. Trong ERD, giữa Customer, Contract và Card là quan hệ ba ngôi, vậy cách biểu diễn quan hệ ba ngôi ở đây là như thế nào?
+
+1. Component diagram: Thành phần Web Application chứa gì trong đó?
