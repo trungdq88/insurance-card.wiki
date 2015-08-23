@@ -47,3 +47,5 @@
 1. Trong ERD, giữa Customer, Contract và Card là quan hệ ba ngôi, vậy cách biểu diễn quan hệ ba ngôi ở đây là như thế nào?
 
 1. Component diagram: Thành phần Web Application chứa gì trong đó?
+
+1. Sequence diagram: 2 tác vụ xảy ra đồng thời thì ký hiệu như thế nào?
