@@ -44,16 +44,36 @@
 
 1. Trong Conceptual Diagram và ERD có thực thể Notification liên kết với User để thể hiện 1 User có nhiều notification, vậy trong Class Diagram và Physical Diagram lại không thấy có User tồn tại, vậy quan hệ này thể hiện ở đâu trong Class Diagram và Physical Diagram?
 
+**Answer ngắn:** Thưa hội đồng, trong bảng Notification có một thuộc tính là receiver, thuộc tính này quy định ai sẽ là người nhận được notification. Thuộc tính receiver chứa một biểu thức chính quy, tức là regular expression, những KH hoặc NV có mã khớp với biểu thức này thì sẽ nhận được thông báo.
+
+**Answer dài:** Thưa hội đồng, trong các thiết kế phổ biến về notification, thường thì bảng notification sẽ có một **quan hệ khóa ngoại đến User** để thể hiện một User có nhiều notification. Tuy nhiên trong trường hợp này, **hệ thống của chúng tôi có sự khác biệt** dẫn đến chúng tôi đã thiết kế hệ thống notification khác với những kiểu thiết kế trước đây. Trong hệ thống của chúng tôi, VD khi một khách hàng đăng ký hợp đồng mới thì hệ thống sẽ gửi thông báo đến tất cả các nhân viên đang có trong hệ thống, như vậy thì với thiết kế kiểu khóa ngoại như cũ, chúng tôi phải tạo ra một số lượng record trong bảng notification bằng với số lượng staff đang có trong hệ thống, điều này gây ảnh hưởng lớn đến performance chung của hệ thống, ngoài ra, việc thể hiện quan hệ khi một notification được gửi đồng thời cho NV và KH cũng gây ra một số bất tiện (1). Do đó chúng tôi đã đề xuất một cách là sử dụng biểu thức chính quy tên kỹ thuật là Regular Expression để thể hiện quan hệ này, chúng tôi lưu biểu thức vào thuộc tính receiver của bảng notification, các KH hoặc NV nào có mã khớp với biểu thức thì sẽ nhận được thông báo từ hệ thống. Cách làm này có ưu điểm là: số lượng phép tính và thời gian tính toán ít hơn khi tiến hành query dữ liệu từ User đến Notification (2) (VD: liệt kê các notification của 1 user), tuy nhiên nhược điểm của nó là chậm khi tra cứu ngược lại từ Notification sang User (VD: liệt kê các user mà notification này đã gửi đến) (3). Chúng tôi nhận thấy nhược điểm của giải pháp này hoàn toàn không ảnh hưởng đến business trong hệ thống của chúng tôi, nên chúng tôi quyết định sử dụng phương pháp này cho hệ thống Notification.
+
+**Reference:** TODO
+
 1. Trong ERD, giữa Customer, Contract và Card là quan hệ ba ngôi, vậy cách biểu diễn quan hệ ba ngôi ở đây là như thế nào?
 
-1. Component diagram: Thành phần Web Application chứa gì trong đó?
+**Answer:** Giữa Customer, Contract và Card chính là quan hệ ba ngôi, quan hệ này được biểu diễn thông qua thực thể CardInstance. Một CardInstance thể hiện thẻ này thuộc về KH nào, và cấp phát cho hợp đồng nào.
+
+1. Component diagram: Thành phần Web Application chứa gì trong đó? Mô hình MVC được thể hiện như thế nào qua component diagram?
+
+**Answer:** Trong component diagram, MIC System chính là Model của mô hình MVC, trong Model chứa các Business Object và từng business khác nhau cho từng thành phần của hệ thống. Ở Web Application sẽ chứa các Servlet với vai trò là Controller và các trang JSP với vai trò là View. Ở Mobile Application sẽ chứa các Activity và Service và sử dụng chung Model chính là MIC System. Như vậy ở đây Component Diagram **thể hiện được điểm mạnh mô hình MVC** là có thể sử dụng lại Model, tức là các business object vào hệ thống Web và Mobile app.
 
 1. Sequence diagram: 2 tác vụ xảy ra đồng thời thì ký hiệu như thế nào?
 
+**Answer:** http://www.uml-diagrams.org/sequence-diagrams-combined-fragment.html#operator-par
+
 1. Theo thứ tự thì phải có Conceptual trước, sau đó đến ERD, sau đó đến Class Diagram, tại sao trong document lại đưa class diagram lên trước ERD?
+
+**Answer:** Trong document thứ tự sắp xếp có phần không hợp lý. Đúng ra là phải Conceptual > ERD > Class Diagram > Physical Diagram.
 
 1. Em có thể mô tả cách hoạt động của kỹ thuật Timestamp Concurrency Control được không?
 
+**Answer:** (Tự trả lời)
+
 1. https://github.com/trungdq88/insurance-card/issues/471
 
+**Answer:** (Nếu gặp các phần này thì lưu ý là document này bị sai, phát hiện sau khi nộp nên không sửa được)
+
 1. Tự giải thích được các chỗ N/A trong hệ thống.
+
+**Answer:** (Tự trả lời)
