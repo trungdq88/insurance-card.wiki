@@ -50,7 +50,7 @@
 
 **Reference:** TODO
 
-1. Trong ERD, giữa Customer, Contract và Card là quan hệ ba ngôi, vậy cách biểu diễn quan hệ ba ngôi ở đây là như thế nào?
+13. Trong ERD, giữa Customer, Contract và Card là quan hệ ba ngôi, vậy cách biểu diễn quan hệ ba ngôi ở đây là như thế nào?
 
 **Answer:** Giữa Customer, Contract và Card chính là quan hệ ba ngôi, quan hệ này được biểu diễn thông qua thực thể CardInstance. Một CardInstance thể hiện thẻ này thuộc về KH nào, và cấp phát cho hợp đồng nào.
 
